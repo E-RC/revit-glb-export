@@ -5,7 +5,7 @@
    - Copia el add-in a %LOCALAPPDATA%\Programs\GLBExport y registra GLBExport.addin
      en %APPDATA%\Autodesk\Revit\Addins\<anio> para cada Revit instalado.
    - Con -PyRevitDir <carpeta>: en vez de registrar el add-in, instala una extension de pyRevit
-     (<carpeta>\ArchiGlb.extension) con el boton GLB Export dentro de la pestana -Tab / panel -Panel
+     (<carpeta>\Archiplan_Glb.extension) con el boton GLB Export dentro de la pestana -Tab / panel -Panel
      (por defecto Archi_Tools / Exportacion). No crea la pestana GLB ni el .addin.
  Uso: .\install.ps1 [-Source <carpeta con <anio>\GlbExport.dll y GlbExport\>]   (por defecto dist\addin)
       .\install.ps1 -PyRevitDir C:\ArchiTools [-Tab Archi_Tools] [-Panel Exportacion] [-SkipNpm]
@@ -66,8 +66,12 @@ if ($PyRevitDir) {
     Step "Extension de pyRevit en $PyRevitDir"
     $tpl = Join-Path $here 'pyrevit\GLB Export.pushbutton'
     if (-not (Test-Path $tpl)) { throw "No encuentro la plantilla del boton en $tpl" }
-    $ext = Join-Path $PyRevitDir 'ArchiGlb.extension'
-    if (Test-Path $ext) { Remove-Item -LiteralPath $ext -Recurse -Force }
+    # El nombre la hace cargar despues de Archiplan.extension (pyRevit las lee en orden alfabetico),
+    # asi el panel queda donde lo pone la pestana. ArchiGlb.extension es el nombre antiguo.
+    $ext = Join-Path $PyRevitDir 'Archiplan_Glb.extension'
+    foreach ($old in @($ext, (Join-Path $PyRevitDir 'ArchiGlb.extension'))) {
+        if (Test-Path $old) { Remove-Item -LiteralPath $old -Recurse -Force }
+    }
     $bin = Join-Path $ext 'bin'
     New-Item -ItemType Directory -Force (Join-Path $bin 'GlbExport') | Out-Null
     Copy-Item (Join-Path $Source 'GlbExport\*') (Join-Path $bin 'GlbExport') -Recurse -Force
