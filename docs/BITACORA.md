@@ -22,6 +22,9 @@ Windows 11 con SAC activo bloquea toda DLL sin firma de una CA pública (tambié
 4. **Soporte informático:** pasar de SAC a una política App Control administrada que confíe en un certificado de la empresa, o desactivar SAC (irreversible).
 5. **Ruta Dynamo (sin DLL nueva):** reescribir el exportador como script de Dynamo/Python. Dynamo y su motor Python vienen firmados con Revit, así que funciona bajo SAC sin certificado. La prueba en vivo ya mostró que cargar el código desde memoria no lo bloquea SAC.
 6. **Reaplicar a SignPath Foundation** cuando haya tracción.
+## v1.0.2 (2026-12-04)
+- El modo `-PyRevitDir` instala la extensión como `Archiplan_Glb.extension` (antes `ArchiGlb.extension`): pyRevit carga las extensiones en orden alfabético y con el nombre nuevo el panel Exportacion respeta el orden de la pestaña Archi_Tools. `install.ps1` y `uninstall.ps1` quitan también la carpeta antigua.
+
 ## Otros pendientes
 - Probar el add-in en Revit 2023, 2026 y 2027, la pestaña GLB (`.addin`) en 2025, y con vínculos.
 - Probar el instalador `.exe` en un PC limpio (sin Node.js).
